@@ -78,6 +78,7 @@ const UpdateDb = ({
 }) => {
   const [sortByCost, setSortByCost] = useState(false);
   useEffect(() => {}, [past, planned]);
+  const [sortBySport, setSortBySport] = useState(false);
   const queryClient = useQueryClient();
 
   const { data, isLoading, error } = useQuery({
@@ -241,6 +242,9 @@ const UpdateDb = ({
 
   if (sortByCost) {
     displayData = [...userData].sort((a, b) => a.CalorieCost - b.CalorieCost);
+  }
+  if (sortBySport) {
+    displayData= [...userData].sort((a, b) => a.Name.localeCompare(b.Name));
   } else {
     displayData = userData;
   }
@@ -254,6 +258,9 @@ const UpdateDb = ({
           {sortByCost
             ? translations[language].sortRestore
             : translations[language].sortByProfitability}
+        </button>
+        <button onClick={() => setSortBySport(!sortBySport)}>
+          {sortBySport ? "Przywróć kolejność" : "Sortuj według sportu"}
         </button>
       </div>
 
